@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    /* Sets the default background of the whole site to pure white */
+    @apply bg-white text-slate-800 font-sans antialiased;
+  }
+}
