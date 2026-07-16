@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
+/* 1. This tells Tailwind v4 to look for the "dark" class on the HTML tag */
+@custom-variant dark (&:is(.dark *));
+
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   body {
-    /* Sets the default background of the whole site to pure white */
-    @apply bg-white text-slate-800 font-sans antialiased;
+    /* 2. Added dark:bg-slate-900 to ensure the whole page background switches */
+    @apply bg-white dark:bg-slate-900 dark:bg-slate-900 text-slate-800 dark:text-slate-200 font-sans antialiased transition-colors duration-300;
   }
 }

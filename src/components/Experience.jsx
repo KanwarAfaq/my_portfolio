@@ -27,11 +27,11 @@ export default function Experience() {
   ];
 
   return (
-    // Added border-t (border-top) and border-slate-200 to create a distinct line between sections
-    <section id="experience" className="py-24 bg-white border-t border-slate-200">
+    // Added border-t (border-top) and border-slate-200 dark:border-slate-700  to create a distinct line between sections
+    <section id="experience" className="py-24 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 ">
       <div className="max-w-4xl mx-auto px-6">
         
-        <h2 className="text-3xl font-bold text-slate-900 mb-12">Professional Experience</h2>
+        <h2 className="text-3xl font-bold text-slate-900 dark:text-white  mb-12">Professional Experience</h2>
         
         <div className="space-y-8">
           {jobs.map((job, index) => (
@@ -46,17 +46,17 @@ export default function Experience() {
                   <span className="text-sm text-slate-500 font-medium block">{job.location}</span>
                 </div>
 
-                <div className="md:col-span-4 bg-slate-50 p-6 md:p-8 rounded-2xl border border-slate-100 hover:shadow-md transition-shadow">
+                <div className="md:col-span-4 bg-slate-50 dark:bg-slate-800/50 p-6 md:p-8 rounded-2xl border border-slate-100 hover:shadow-md transition-shadow">
                   <div className="md:hidden mb-3">
                     <span className="text-sm font-bold text-blue-600 mr-2">{job.period}</span>
                     <span className="text-sm text-slate-500">| {job.location}</span>
                   </div>
 
                   {/* FIXED: Changed {title} to {job.title} */}
-                  <h3 className="text-xl font-bold text-slate-900 mb-1">{job.title}</h3>
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white  mb-1">{job.title}</h3>
                   <p className="text-lg font-medium text-slate-700 mb-4">{job.company}</p>
                   
-                  <p className="text-slate-600 leading-relaxed mb-6">
+                  <p className="text-slate-600 dark:text-slate-300   leading-relaxed mb-6">
                     {job.description}
                   </p>
 
@@ -64,7 +64,7 @@ export default function Experience() {
                     {job.skills.map((skill, skillIndex) => (
                       <span 
                         key={skillIndex} 
-                        className="px-3 py-1 bg-white text-slate-600 border border-slate-200 rounded-lg text-xs font-semibold"
+                        className="px-3 py-1 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300   border border-slate-200 dark:border-slate-700  rounded-lg text-xs font-semibold"
                       >
                         {skill}
                       </span>

@@ -33,12 +33,12 @@ export default function Certificates() {
   ];
 
   return (
-    <section id="certificates" className="py-24 bg-white border-t border-slate-200">
+    <section id="certificates" className="py-24 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 ">
       <div className="max-w-5xl mx-auto px-6">
         
         <div className="text-center mb-16">
-          <h2 className="text-3xl font-bold text-slate-900 mb-4">Certifications & Awards</h2>
-          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+          <h2 className="text-3xl font-bold text-slate-900 dark:text-white  mb-4">Certifications & Awards</h2>
+          <p className="text-lg text-slate-600 dark:text-slate-300   max-w-2xl mx-auto">
             Continuous learning and official accreditations that support my teaching methodologies and language proficiency.
           </p>
         </div>
@@ -67,13 +67,13 @@ export default function Certificates() {
               ></div>
 
               {/* 4. The actual white card sitting on top! (z-10 ensures it stays on top of the spinning background) */}
-              <div className="relative h-full bg-slate-50 p-6 rounded-[14px] z-10 flex flex-col">
+              <div className="relative h-full bg-slate-50 dark:bg-slate-800/50 p-6 rounded-[14px] z-10 flex flex-col">
                 <div className="pt-2">
-                  <span className="inline-block px-3 py-1 bg-white text-blue-600 border border-slate-200 text-xs font-bold rounded-full mb-4 shadow-sm">
+                  <span className="inline-block px-3 py-1 bg-white dark:bg-slate-900 text-blue-600 border border-slate-200 dark:border-slate-700  text-xs font-bold rounded-full mb-4 shadow-sm">
                     {cert.category}
                   </span>
                   
-                  <h3 className="text-lg font-bold text-slate-900 mb-2 leading-tight">
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white  mb-2 leading-tight">
                     {cert.title}
                   </h3>
                   
