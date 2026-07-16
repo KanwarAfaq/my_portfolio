@@ -39,13 +39,13 @@ export default function Gallery() {
   ];
 
   return (
-    <section id="gallery" className="py-24 bg-slate-50 border-t border-slate-200">
+    <section id="gallery" className="py-24 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-700 ">
       <div className="max-w-6xl mx-auto px-6">
         
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl font-bold text-slate-900 mb-4">Life & Teaching in Action</h2>
-          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+          <h2 className="text-3xl font-bold text-slate-900 dark:text-white  mb-4">Life & Teaching in Action</h2>
+          <p className="text-lg text-slate-600 dark:text-slate-300   max-w-2xl mx-auto">
             A glimpse into my professional journey, academic pursuits, and classroom experiences.
           </p>
         </div>
