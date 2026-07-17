@@ -1,3 +1,5 @@
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import BlogPost from "./components/BlogPost";
 import { useState, useEffect } from "react";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -11,11 +13,31 @@ import CTA from "./components/CTA";
 import Footer from "./components/Footer";
 import Blog from "./components/Blog";
 
+// 1. NEW: Create a component specifically for your main scrolling page
+// This groups all your sections so the Router can render them all at once on the home page.
+function MainPortfolio() {
+  return (
+    <>
+      <Hero />
+      <About />
+      <JobPreferences />
+      <Experience />
+      <Services />
+      <Skills />
+      <Certificates />
+      <Blog />
+      <Gallery />
+      <CTA />
+      <Footer />
+    </>
+  );
+}
+
 export default function App() {
-  // 1. State to track dark mode
+  // 2. State to track dark mode
   const [isDark, setIsDark] = useState(false);
 
-  // 2. On load, check if they previously chose dark mode
+  // 3. On load, check if they previously chose dark mode
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
     if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
@@ -24,7 +46,7 @@ export default function App() {
     }
   }, []);
 
-  // 3. The toggle function (flips the switch for the whole HTML document)
+  // 4. The toggle function
   const toggleTheme = () => {
     if (isDark) {
       document.documentElement.classList.remove("dark");
@@ -38,30 +60,30 @@ export default function App() {
   };
 
   return (
-    // Notice the dark:bg-slate-900 here which changes the very back layer of the site
-    <div className="bg-white dark:bg-slate-900 dark:bg-slate-900 w-full selection:bg-blue-200 selection:text-blue-900 transition-colors duration-300 relative">
-      
-      {/* 4. The Floating Dark Mode Button */}
-      <button 
-        onClick={toggleTheme}
-        className="fixed top-6 right-6 z-50 p-3 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300   dark:text-slate-300 shadow-md hover:scale-110 border border-slate-200 dark:border-slate-700  dark:border-slate-700 transition-all duration-300"
-        aria-label="Toggle Dark Mode"
-      >
-        <span className="text-xl leading-none block">{isDark ? "☀️" : "🌙"}</span>
-      </button>
+    // 5. The Router MUST wrap the entire application
+    <Router>
+      {/* 6. I cleaned up the duplicate dark:bg-slate-900 classes here */}
+      <div className="bg-white dark:bg-slate-900 w-full min-h-screen font-sans text-slate-900 dark:text-slate-50 selection:bg-blue-200 selection:text-blue-900 transition-colors duration-300 relative">
+        
+        {/* Floating Dark Mode Button (Now it stays visible on the Blog Post page too!) */}
+        <button 
+          onClick={toggleTheme}
+          className="fixed top-6 right-6 z-50 p-3 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shadow-md hover:scale-110 border border-slate-200 dark:border-slate-700 transition-all duration-300"
+          aria-label="Toggle Dark Mode"
+        >
+          <span className="text-xl leading-none block">{isDark ? "☀️" : "🌙"}</span>
+        </button>
 
-      <Hero />
-      <About />
-      <JobPreferences />
-      <Experience />
-      <Services />
-      <Skills />
-      <Certificates />
-      <Blog />
-      <Gallery />
-      <CTA />
-      <Footer />
-      
-    </div>
+        {/* 7. Routes handle the page switching */}
+        <Routes>
+          {/* Home Page: Renders all the grouped components */}
+          <Route path="/" element={<MainPortfolio />} />
+          
+          {/* Article Page: Only renders the specific blog post */}
+          <Route path="/post/:slug" element={<BlogPost />} />
+        </Routes>
+
+      </div>
+    </Router>
   );
 }

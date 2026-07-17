@@ -23,6 +23,7 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    
 )
 
 # 5. Create your first API Endpoint!
@@ -31,6 +32,7 @@ async def get_experience():
     try:
         # Fetch data from Supabase using Python
         response = supabase.table("work_experience").select("*").order("id", desc=True).execute()
+        
         return {"status": "success", "data": response.data}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

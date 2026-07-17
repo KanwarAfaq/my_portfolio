@@ -12,9 +12,12 @@ export function useFetch(endpoint) {
     async function fetchData() {
       try {
         // We combine the base URL with whatever endpoint you ask for
-        const response = await fetch(`${BASE_URL}/${endpoint}`);
+       const response = await fetch(`${BASE_URL}/${endpoint}`, {
+          cache: "no-store" // This forces the browser to always get fresh data
+        });
+        
         const result = await response.json();
-
+        
         if (result.status === "success") {
           setData(result.data);
         } else {
