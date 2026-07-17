@@ -1,36 +1,7 @@
+import{ useFetch } from "../hooks/useFetch";
 export default function Certificates() {
-  const certs = [
-    {
-      title: "120-Hour TESOL/TEFL Certificate",
-      issuer: "Accredited Course Graduate",
-      category: "Teaching Certification"
-    },
-    {
-      title: "CEFR B2 Upper Intermediate",
-      issuer: "British Council EnglishScore",
-      category: "Language Assessment"
-    },
-    {
-      title: "Write Professional Emails in English",
-      issuer: "Coursera (Georgia Tech)",
-      category: "Professional Development"
-    },
-    {
-      title: "IELTS Writing Section Skills Mastery",
-      issuer: "Coursera (UC Irvine)",
-      category: "Language Assessment"
-    },
-    {
-      title: "Teaching Assistant Certificate",
-      issuer: "Language Teaching and Research",
-      category: "Experience Certificate"
-    },
-    {
-      title: "Experience Certificate",
-      issuer: "Giraffe English School",
-      category: "Experience Certificate"
-    }
-  ];
+  // We will call the Python endpoint "certifications"
+  const { data: certs, isLoading, error } = useFetch("certifications");
 
   return (
     <section id="certificates" className="py-24 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 ">
@@ -70,11 +41,11 @@ export default function Certificates() {
               <div className="relative h-full bg-slate-50 dark:bg-slate-800/50 p-6 rounded-[14px] z-10 flex flex-col">
                 <div className="pt-2">
                   <span className="inline-block px-3 py-1 bg-white dark:bg-slate-900 text-blue-600 border border-slate-200 dark:border-slate-700  text-xs font-bold rounded-full mb-4 shadow-sm">
-                    {cert.category}
+                    {cert.id}
                   </span>
                   
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white  mb-2 leading-tight">
-                    {cert.title}
+                    {cert.cert_name}
                   </h3>
                   
                   <p className="text-sm font-medium text-slate-500 mt-auto">

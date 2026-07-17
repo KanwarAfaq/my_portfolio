@@ -1,0 +1,37 @@
+import { useState, useEffect } from "react";
+
+// We store the base URL here. If it ever changes, we only change it in this one file!
+const BASE_URL = "http://localhost:8000/api";
+
+export function useFetch(endpoint) {
+  const [data, setData] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        // We combine the base URL with whatever endpoint you ask for
+        const response = await fetch(`${BASE_URL}/${endpoint}`);
+        const result = await response.json();
+
+        if (result.status === "success") {
+          setData(result.data);
+        } else {
+          setError("Backend returned an error.");
+          console.error(result);
+        }
+      } catch (err) {
+        setError(err.message);
+        console.error("Fetch failed:", err);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+
+    fetchData();
+  }, [endpoint]);
+
+  // The hook returns these three things to whatever component calls it
+  return { data, isLoading, error };
+}

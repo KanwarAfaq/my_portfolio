@@ -9,6 +9,7 @@ import Certificates from "./components/Certificates";
 import Gallery from "./components/Gallery";
 import CTA from "./components/CTA";
 import Footer from "./components/Footer";
+import Blog from "./components/Blog";
 
 export default function App() {
   // 1. State to track dark mode
@@ -56,6 +57,7 @@ export default function App() {
       <Services />
       <Skills />
       <Certificates />
+      <Blog />
       <Gallery />
       <CTA />
       <Footer />
