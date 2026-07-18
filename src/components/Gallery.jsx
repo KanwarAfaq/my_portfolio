@@ -1,42 +1,6 @@
+import { useFetch } from "../hooks/useFetch";
 export default function Gallery() {
-  const images = [
-    {
-      id: 1,
-      src: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&q=80&w=800",
-      title: "Active Learning",
-      desc: "Engaging students through interactive language games."
-    },
-    {
-      id: 2,
-      src: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=800",
-      title: "Educational Tech",
-      desc: "Bridging computer science with modern curriculum."
-    },
-    {
-      id: 3,
-      src: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800",
-      title: "Academic Life",
-      desc: "Pursuing advanced research at Chang Gung University."
-    },
-    {
-      id: 4,
-      src: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=800",
-      title: "Cultural Exchange",
-      desc: "Fostering inclusive environments for Taiwanese students."
-    },
-    {
-      id: 5,
-      src: "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&q=80&w=800",
-      title: "Classroom Management",
-      desc: "Maintaining disciplined yet supportive learning spaces."
-    },
-    {
-      id: 6,
-      src: "https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&fit=crop&q=80&w=800",
-      title: "Language Assessment",
-      desc: "Preparing students for high-stakes evaluations."
-    }
-  ];
+   const{data:gallery_images, isLoading, error} = useFetch("gallery_images");
 
   return (
     <section id="gallery" className="py-24 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-700 ">
@@ -52,7 +16,7 @@ export default function Gallery() {
 
         {/* Masonry-style Modern Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {images.map((img) => (
+          {gallery_images.map((img) => (
             // 1. The Group Container (overflow-hidden keeps the zooming image inside the box)
             <div 
               key={img.id} 

@@ -1,21 +1,15 @@
+import { useFetch } from "../hooks/useFetch";
+
 export default function JobPreferences() {
   // Data extracted from your resume
-  const jobSearch = {
-    desiredTitle: "English Teacher",
-    locations: ["Taoyuan City", "Taipei City", "New Taipei City"],
-    remote: true, 
-    availability: "Immediate",
-    desiredRoles: [
-      "English Teacher", 
-      "Language Cram School Teacher", 
-      "Tutor", 
-      "Teaching Assistant"
-    ]
-  };
+  const {data:job_search, isLoading, error}= useFetch("job_search");
 
   return (
+    
     <section id="preferences" className="bg-white dark:bg-slate-900 py-16 border-t border-slate-200 dark:border-slate-700 ">
-      <div className="mx-auto max-w-5xl px-6">
+      {job_search.map((jobSearch, index) =>(
+
+      <div key={index} className="mx-auto max-w-5xl px-6">
         
         <div className="mb-10">
           <p className="text-sm font-bold text-blue-600 uppercase tracking-widest mb-2">Currently looking for</p>
@@ -28,13 +22,13 @@ export default function JobPreferences() {
               Desired title
             </p>
             <p className="mt-1 font-bold text-slate-900 dark:text-white ">
-              {jobSearch.desiredTitle}
+              {jobSearch.desired_title}
             </p>
           </div>
           
           <div className="rounded-xl border border-slate-200 dark:border-slate-700  bg-slate-50 dark:bg-slate-800/50 p-5 shadow-sm">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-              Locations
+              Preffered Locations
             </p>
             <p className="mt-1 font-bold text-slate-900 dark:text-white ">
               {jobSearch.locations.join(", ")}
@@ -61,7 +55,7 @@ export default function JobPreferences() {
         </div>
 
         <div className="mt-6 flex flex-wrap gap-2">
-          {jobSearch.desiredRoles.map((role) => (
+          {jobSearch.desired_roles.map((role) => (
             <span
               key={role}
               className="rounded-full bg-blue-50 border border-blue-100 px-4 py-1.5 text-sm font-semibold text-blue-700"
@@ -72,6 +66,7 @@ export default function JobPreferences() {
         </div>
         
       </div>
+      ))}
     </section>
   );
 }

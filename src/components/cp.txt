@@ -1,0 +1,10 @@
+ <section className="border-y border-slate-200 dark:border-slate-700  bg-slate-50 dark:bg-slate-800/50 backdrop-blur-sm">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-6 py-12 sm:grid-cols-4">
+          {stats.map((s, index) => (
+            <div key={index} className="text-center transform hover:scale-105 transition-transform duration-300">
+              <div className="text-4xl font-extrabold text-blue-600 mb-2">{s.value}</div>
+              <div className="text-sm font-bold text-slate-500 uppercase tracking-widest">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>

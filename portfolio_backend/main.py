@@ -52,6 +52,59 @@ async def get_certifications():
         return {"status": "success", "data": response.data}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+@app.get("/api/education")
+async def get_education():
+    try:
+        # Assuming your Supabase table is named "education"
+        response = supabase.table("education").select("*").execute()
+        return {"status": "success", "data": response.data}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+@app.get("/api/about")
+async def get_about():
+    try:
+        # Assuming your Supabase table is named "about"
+        response = supabase.table("about").select("*").execute()
+        return {"status": "success", "data": response.data}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+@app.get("/api/stats")
+async def get_stats():
+    try:
+        # Assuming your Supabase table is named "stats"
+        response = supabase.table("stats").select("*").execute()
+        return {"status": "success", "data": response.data}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+@app.get("/api/job_search")
+async def get_job_search():
+    try:
+        # Assuming your Supabase table is named "stats"
+        response = supabase.table("job_search").select("*").execute()
+        return {"status": "success", "data": response.data}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+@app.get("/api/skill_categories")
+async def get_skill_categories():
+    try:
+        response = supabase.table("skill_categories").select("*").execute()
+        return {"status": "success", "data":response.data}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+@app.get("/api/gallery_images")
+async def get_gallery_images():
+    try:
+        response = supabase.table("gallery_images").select("*").execute()
+        return {"status": "success", "data":response.data}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+@app.get("/api/services")
+async def get_gallery_images():
+    try:
+        response = supabase.table("services").select("*").execute()
+        return {"status": "success", "data":response.data}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 # A simple health check route
 @app.get("/")
 async def root():

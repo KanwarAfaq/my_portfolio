@@ -1,36 +1,8 @@
+
+import { useFetch } from "../hooks/useFetch";
+
 export default function Skills() {
-  const skillCategories = [
-    {
-      title: "Teaching Expertise",
-      icon: "🎓",
-      skills: [
-        "Motivational Teaching Methods",
-        "Cultural Adaptation & Integration",
-        "Assessment & Feedback",
-        "Phonics & Story Reading",
-        "Curriculum Planning"
-      ]
-    },
-    {
-      title: "Languages",
-      icon: "🌍",
-      skills: [
-        "English (Fluent / TOEIC: 850)",
-        "Urdu/Hindi (Native/Fluent)",
-        "Chinese (Beginner/Learning)"
-      ]
-    },
-    {
-      title: "Technical & Administrative",
-      icon: "💻",
-      skills: [
-        "Educational Technology",
-        "Microsoft Word, Excel, PowerPoint",
-        "Data Processing & Integration",
-        "Administrative Tasks"
-      ]
-    }
-  ];
+  const{data:skill_categories, isLoading, error} = useFetch("skill_categories");
 
   return (
     <section id="skills" className="py-24 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-700 ">
@@ -45,13 +17,13 @@ export default function Skills() {
 
         {/* Grid for Skill Categories */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {skillCategories.map((category, index) => (
+          {skill_categories.map((category, index) => (
             <div 
               key={index} 
               className="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-100 shadow-sm"
             >
               <div className="text-3xl mb-4">{category.icon}</div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white  mb-6">{category.title}</h3>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white  mb-6">{category.category}</h3>
               
               {/* Increased space-y-4 to give the animated lines room to breathe */}
               <ul className="space-y-4">
