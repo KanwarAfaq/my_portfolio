@@ -3,14 +3,16 @@ from fastapi.middleware.cors import CORSMiddleware
 from supabase import create_client, Client
 import os
 from dotenv import load_dotenv
+from datetime import date
 from pydantic import BaseModel
 from typing import Optional
 
 # 1. Define the blueprint for incoming Experience data
 class ExperienceCreate(BaseModel):
     company: str
-    job_title: str
-    duration: str
+    title: str
+    start_date:date
+    end_date: date 
     
     # Optional means this field is allowed to be empty
     description: Optional[str] = None
@@ -124,7 +126,7 @@ async def root():
 async def add_experience(job: ExperienceCreate):
     try:
         # 1. Convert the Pydantic model into a standard Python dictionary
-        job_data = job.model_dump() 
+        job_data = job.model_dump(mode='json') 
         
         # 2. Tell Supabase to insert this dictionary into the table
         response = supabase.table("work_experience").insert(job_data).execute()
@@ -142,6 +144,20 @@ async def delete_experience(job_id: int):
         response = supabase.table("work_experience").delete().eq("id", job_id).execute()
         
         return {"status": "success", "message": f"Job {job_id} deleted successfully"}
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+# Update start here
+@app.put("/api/experience/{job_id}")
+async def update_experience(job_id: int, job: ExperienceCreate):
+    try:
+        # Convert the incoming data to JSON, just like we did in POST
+        job_data = job.model_dump(mode='json') 
+        
+        # Tell Supabase to UPDATE the row where the ID matches
+        response = supabase.table("work_experience").update(job_data).eq("id", job_id).execute()
+        
+        return {"status": "success", "message": f"Job {job_id} updated successfully"}
         
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

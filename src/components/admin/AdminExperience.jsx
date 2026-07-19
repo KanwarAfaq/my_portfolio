@@ -1,15 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useFetch } from "../../hooks/useFetch";
-
-// 1. Define the base URL just like we did in your useFetch hook
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
-
+//const API_URL = "http://localhost:8000/api";
+console.log(API_URL)
 export default function AdminExperience() {
-  // Fetch existing data
-  const { data: experience, isLoading, refetch } = useFetch("experience");
+  const { data: experience, isLoading } = useFetch("experience");
 
-  // 2. Create state variables for your form fields
+  // State for the form data[cite: 1]
   const [formData, setFormData] = useState({
     company: "",
     title: "",
@@ -19,8 +17,10 @@ export default function AdminExperience() {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  
+  // NEW: State to track which item we are editing
+  const [editingId, setEditingId] = useState(null);
 
-  // 3. Handle typing in the form
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -28,26 +28,48 @@ export default function AdminExperience() {
     });
   };
 
-  // 4. The POST Function (Save to Database)
+  // NEW: Function to trigger when "Edit" is clicked
+  const handleEditClick = (job) => {
+    setEditingId(job.id); // Tell React we are in "Edit Mode" for this ID
+    
+    // Populate the form with the existing data
+    setFormData({
+      company: job.company,
+      title: job.title,
+      start_date: job.start_date,
+      end_date: job.end_date || "", // Handle null values safely
+      description: job.description || ""
+    });
+  };
+
+  // NEW: Function to cancel editing and clear the form
+  const handleCancelEdit = () => {
+    setEditingId(null);
+    setFormData({ company: "", title: "", start_date: "", end_date: "", description: "" });
+  };
+
   const handleSubmit = async (e) => {
-    e.preventDefault(); // Stop page from reloading
+    e.preventDefault(); 
     setIsSubmitting(true);
 
     try {
-      const response = await fetch(`${API_URL}/experience`, {
-        method: "POST",
+      // If editingId exists, we use PUT and attach the ID to the URL. 
+      // Otherwise, we use POST and the base URL.
+      const method = editingId ? "PUT" : "POST";
+      const endpoint = editingId ? `${API_URL}/experience/${editingId}` : `${API_URL}/experience`;
+
+      const response = await fetch(endpoint, {
+        method: method,
         headers: {
           "Content-Type": "application/json",
         },
-        // Convert our React state into the JSON blueprint FastAPI expects
         body: JSON.stringify(formData),
       });
 
       if (response.ok) {
-        alert("Experience added successfully!");
-        // Clear the form
+        alert(editingId ? "Experience updated successfully!" : "Experience added successfully!");
+        setEditingId(null);
         setFormData({ company: "", title: "", start_date: "", end_date: "", description: "" });
-        // Force a page reload to show the new data (or trigger a refetch if your hook supports it)
         window.location.reload(); 
       } else {
         const errorData = await response.json();
@@ -61,9 +83,7 @@ export default function AdminExperience() {
     }
   };
 
-  // 5. The DELETE Function
   const handleDelete = async (id) => {
-    // Add a confirmation box so you don't delete accidentally!
     if (!window.confirm("Are you sure you want to delete this job?")) return;
 
     try {
@@ -73,7 +93,7 @@ export default function AdminExperience() {
 
       if (response.ok) {
         alert("Deleted successfully!");
-        window.location.reload(); // Reload to update the list
+        window.location.reload(); 
       } else {
         alert("Failed to delete.");
       }
@@ -95,9 +115,12 @@ export default function AdminExperience() {
           
           {/* LEFT SIDE: The Form */}
           <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 h-fit">
-            <h2 className="text-lg font-bold mb-6 text-slate-900 dark:text-white">Add New Experience</h2>
             
-            {/* Bind the form to our handleSubmit function */}
+            {/* Dynamic Title based on mode */}
+            <h2 className="text-lg font-bold mb-6 text-slate-900 dark:text-white">
+              {editingId ? "Edit Experience" : "Add New Experience"}
+            </h2>
+            
             <form onSubmit={handleSubmit} className="space-y-4 text-slate-900 dark:text-white">
               <div>
                 <label className="block text-sm font-medium mb-1">Company Name</label>
@@ -135,7 +158,6 @@ export default function AdminExperience() {
                     onChange={handleChange}
                     required
                     className="w-full p-2 border rounded-lg dark:bg-slate-900 dark:border-slate-700 bg-transparent" 
-                    placeholder="Jan 2022" 
                   />
                 </div>
                 <div>
@@ -147,12 +169,11 @@ export default function AdminExperience() {
                     onChange={handleChange}
                     required
                     className="w-full p-2 border rounded-lg dark:bg-slate-900 dark:border-slate-700 bg-transparent" 
-                    placeholder="Present" 
                   />
                 </div>
-                
               </div>
- <div>
+              
+              <div>
                   <label className="block text-sm font-medium mb-1">Description</label>
                   <input 
                     type="text" 
@@ -163,14 +184,28 @@ export default function AdminExperience() {
                     className="w-full p-2 border rounded-lg dark:bg-slate-900 dark:border-slate-700 bg-transparent" 
                     placeholder="Description" 
                   />
-                </div>
-              <button 
-                type="submit" 
-                disabled={isSubmitting}
-                className="w-full py-3 bg-blue-600 text-white font-bold rounded-lg mt-4 hover:bg-blue-700 disabled:bg-blue-400 transition-colors"
-              >
-                {isSubmitting ? "Saving..." : "Save to Database"}
-              </button>
+              </div>
+              
+              <div className="flex gap-2 mt-4">
+                <button 
+                  type="submit" 
+                  disabled={isSubmitting}
+                  className="flex-1 py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 disabled:bg-blue-400 transition-colors"
+                >
+                  {isSubmitting ? "Saving..." : (editingId ? "Update Database" : "Save to Database")}
+                </button>
+                
+                {/* Cancel Button only shows up during edit mode */}
+                {editingId && (
+                  <button 
+                    type="button"
+                    onClick={handleCancelEdit}
+                    className="flex-1 py-3 bg-slate-500 text-white font-bold rounded-lg hover:bg-slate-600 transition-colors"
+                  >
+                    Cancel
+                  </button>
+                )}
+              </div>
             </form>
           </div>
 
@@ -188,16 +223,21 @@ export default function AdminExperience() {
             ) : (
               <div className="space-y-4">
                 {experience && experience.map((job) => (
-                  <div key={job.id} className="p-4 border border-slate-200 dark:border-slate-700 rounded-lg flex justify-between items-center group hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors text-slate-900 dark:text-white">
+                  <div key={job.id} className={`p-4 border rounded-lg flex justify-between items-center group transition-colors text-slate-900 dark:text-white ${editingId === job.id ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20' : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750'}`}>
                     <div>
                       <h3 className="font-bold text-blue-500">{job.title}</h3>
                       <p className="text-sm text-slate-500 dark:text-slate-400">{job.company} </p>
                       <p className="text-sm text-orange-500 dark:text-slate-400"> {job.start_date} ~ {job.end_date}</p>
                     </div>
                     <div className="flex gap-2">
-                      <button className="px-3 py-1 bg-yellow-500 text-white text-sm rounded hover:bg-yellow-600 transition-colors">Edit</button>
+                      {/* Wire up the Edit button */}
+                      <button 
+                        onClick={() => handleEditClick(job)}
+                        className="px-3 py-1 bg-yellow-500 text-white text-sm rounded hover:bg-yellow-600 transition-colors"
+                      >
+                        Edit
+                      </button>
                       
-                      {/* Bind the delete button, passing the specific job ID */}
                       <button 
                         onClick={() => handleDelete(job.id)}
                         className="px-3 py-1 bg-red-500 text-white text-sm rounded hover:bg-red-600 transition-colors"
