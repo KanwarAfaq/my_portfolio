@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 
 // We store the base URL here. If it ever changes, we only change it in this one file!
-const BASE_URL = "http://localhost:8000/api";
+// This tells React: "Look for a live environment variable first. If you can't find one, fall back to localhost."
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
 
 export function useFetch(endpoint) {
   const [data, setData] = useState([]);
