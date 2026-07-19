@@ -3,7 +3,17 @@ from fastapi.middleware.cors import CORSMiddleware
 from supabase import create_client, Client
 import os
 from dotenv import load_dotenv
+from pydantic import BaseModel
+from typing import Optional
 
+# 1. Define the blueprint for incoming Experience data
+class ExperienceCreate(BaseModel):
+    company: str
+    job_title: str
+    duration: str
+    
+    # Optional means this field is allowed to be empty
+    description: Optional[str] = None
 # 1. Load environment variables
 load_dotenv()
 
@@ -109,3 +119,29 @@ async def get_gallery_images():
 @app.get("/")
 async def root():
     return {"message": "Python API is running perfectly!"}
+# Post Start here
+@app.post("/api/experience")
+async def add_experience(job: ExperienceCreate):
+    try:
+        # 1. Convert the Pydantic model into a standard Python dictionary
+        job_data = job.model_dump() 
+        
+        # 2. Tell Supabase to insert this dictionary into the table
+        response = supabase.table("work_experience").insert(job_data).execute()
+        
+        # 3. Return a success message back to React
+        return {"status": "success", "message": "Experience added!", "data": response.data}
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+# Delet Start here
+@app.delete("/api/experience/{job_id}")
+async def delete_experience(job_id: int):
+    try:
+        # Tell Supabase to delete the row where the ID matches the one in the URL
+        response = supabase.table("work_experience").delete().eq("id", job_id).execute()
+        
+        return {"status": "success", "message": f"Job {job_id} deleted successfully"}
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
