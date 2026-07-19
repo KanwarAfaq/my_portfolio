@@ -19,7 +19,7 @@ app = FastAPI(title="Portfolio API")
 # 4. Configure CORS (Crucial for React to communicate with Python)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"], # Your Vite React frontend URL
+    allow_origins=["*"], # Your Vite React frontend URL
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
