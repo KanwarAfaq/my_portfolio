@@ -12,6 +12,8 @@ import Gallery from "./components/Gallery";
 import CTA from "./components/CTA";
 import Footer from "./components/Footer";
 import Blog from "./components/Blog";
+import AdminDashboard from "./components/admin/AdminDashboard";
+import AdminExperience from "./components/admin/AdminExperience";
 
 // 1. NEW: Create a component specifically for your main scrolling page
 // This groups all your sections so the Router can render them all at once on the home page.
@@ -76,6 +78,11 @@ export default function App() {
 
         {/* 7. Routes handle the page switching */}
         <Routes>
+{/* --- ADMIN ROUTES --- */}
+<Route path="/admin" element={<AdminDashboard />} />
+<Route path="/admin/experience" element={<AdminExperience />} />
+{/* We will add more later like /admin/blog, /admin/certificates, etc. */}
+
           {/* Home Page: Renders all the grouped components */}
           <Route path="/" element={<MainPortfolio />} />
           
